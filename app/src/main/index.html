@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veyronics</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: #0d1421;
+    color: #e1e7ef;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.logo {
+    width: 42px;
+    height: 42px;
+    border: 2px solid #73a5cd;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: #73a5cd;
+    font-size: 22px;
+}
+
+h1 {
+    font-size: 21px;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.subtitle {
+    color: #9ba6b4;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+h2 {
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.card {
+    background: #192332;
+    border: 1px solid #29394d;
+    border-radius: 15px;
+    padding: 18px;
+    margin-bottom: 13px;
+}
+
+.tile {
+    min-height: 105px;
+    cursor: pointer;
+}
+
+.tile strong {
+    display: block;
+    margin-bottom: 9px;
+    color: #73a5cd;
+    font-size: 14px;
+}
+
+.tile span {
+    color: #9ba6b4;
+    font-size: 12px;
+}
+
+.info {
+    color: #9ba6b4;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+button {
+    background: #192332;
+    color: #e1e7ef;
+    border: 1px solid #29394d;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.back {
+    margin-bottom: 22px;
+}
+
+.option {
+    margin-bottom: 11px;
+    cursor: pointer;
+}
+
+.option strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #73a5cd;
+}
+
+.option span {
+    color: #9ba6b4;
+    font-size: 13px;
+}
+
+.notice {
+    color: #73a5cd;
+    text-align: center;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.screen {
+    display: none;
+}
+
+#home {
+    display: block;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">V</div>
+    <div>
+        <h1>VEYRONICS</h1>
+        <div class="subtitle">Device Intelligence System</div>
+    </div>
+</header>
+
+<!-- HOME DASHBOARD -->
+
+<section id="home" class="screen">
+    <h2>Dashboard</h2>
+
+    <div class="grid">
+        <div class="card tile" onclick="openScreen('device')">
+            <strong>DEVICE STATUS</strong>
+            <span>View device information</span>
+        </div>
+
+        <div class="card tile" onclick="openScreen('performance')">
+            <strong>PERFORMANCE</strong>
+            <span>Monitor system activity</span>
+        </div>
+
+        <div class="card tile" onclick="openScreen('security')">
+            <strong>SECURITY</strong>
+            <span>Device protection centre</span>
+        </div>
+
+        <div class="card tile" onclick="openScreen('settings')">
+            <strong>SETTINGS</strong>
+            <span>Application preferences</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <strong>System Overview</strong>
+        <p class="info">
+            Welcome to Veyronics. Your device management
+            dashboard is ready.
+        </p>
+    </div>
+</section>
+
+<!-- DEVICE STATUS -->
+
+<section id="device" class="screen">
+    <button class="back" onclick="goBack()">← Back</button>
+    <h2>Device Status</h2>
+    <div class="card info">
+        Device information and health monitoring will
+        appear here.
+    </div>
+</section>
+
+<!-- PERFORMANCE -->
+
+<section id="performance" class="screen">
+    <button class="back" onclick="goBack()">← Back</button>
+    <h2>Performance</h2>
+    <div class="card info">
+        RAM, CPU, storage and network monitoring will
+        appear here.
+    </div>
+</section>
+
+<!-- SECURITY -->
+
+<section id="security" class="screen">
+    <button class="back" onclick="goBack()">← Back</button>
+    <h2>Security</h2>
+    <div class="card info">
+        Security inspection and protection tools will
+        appear here.
+    </div>
+</section>
+
+<!-- SETTINGS -->
+
+<section id="settings" class="screen">
+    <button class="back" onclick="goBack()">← Back</button>
+    <h2>Settings</h2>
+
+    <div class="card option" onclick="openScreen('general')">
+        <strong>General</strong>
+        <span>Basic application preferences</span>
+    </div>
+
+    <div class="card option" onclick="openScreen('monitoring')">
+        <strong>Monitoring</strong>
+        <span>Monitoring preferences</span>
+    </div>
+
+    <div class="card option" onclick="openScreen('securitySettings')">
+        <strong>Security</strong>
+        <span>Protection and inspection preferences</span>
+    </div>
+
+    <div class="card option" onclick="openScreen('notifications')">
+        <strong>Notifications</strong>
+        <span>Notification preferences</span>
+    </div>
+
+    <div class="card option" onclick="openScreen('ui')">
+        <strong>Preferable User Interfaces</strong>
+        <span>Explore interface preferences</span>
+    </div>
+
+    <div class="card option" onclick="openScreen('about')">
+        <strong>About Veyronics</strong>
+        <span>Application information</span>
+    </div>
+</section>
+
+<!-- SETTINGS SUBPAGES -->
+
+<section id="general" class="screen">
+    <button class="back" onclick="goBack()">← Back</button>
+    <h2>General</h2>
+    <div class="card info">Basic application preferences.</div>
+</section>
+
+<section id="monitoring" class="screen">
+    <button class="back" onclick="goBack()">← Back</button>
+    <h2>Monitoring</h2>
+    <div class="card info">Monitoring preferences.</div>
+</section>
+
+<section id="securitySettings" class="screen">
+    <button class="back" onclick="goBack()">← Back</button>
+    <h2>Security Settings</h2>
+    <div class="card info">Protection and inspection preferences.</div>
+</section>
+
+<section id="notifications" class="screen">
+    <button class="back" onclick="goBack()">← Back</button>
+    <h2>Notifications</h2>
+    <div class="card info">Notification preferences.</div>
+</section>
+
+<section id="ui" class="screen">
+    <button class="back" onclick="goBack()">← Back</button>
+    <h2>Preferable User Interfaces</h2>
+    <div class="card notice">
+        FEATURE WILL BE AVAILABLE SOON. OUT FOR TESTING
+    </div>
+</section>
+
+<section id="about" class="screen">
+    <button class="back" onclick="goBack()">← Back</button>
+    <h2>About Veyronics</h2>
+    <div class="card info">
+        Veyronics<br>
+        A product of ANAVO GROUP OF COMPANIES.
+    </div>
+</section>
+
+<script>
+let previousScreen = "home";
+
+function openScreen(id) {
+    const current = document.querySelector(".screen[style*='block']");
+    if (current) {
+        previousScreen = current.id;
+    }
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.style.display = "none";
+    });
+
+    document.getElementById(id).style.display = "block";
+}
+
+function goBack() {
+    if (previousScreen === "settings" &&
+        document.getElementById("settings").style.display === "none") {
+        openScreen("settings");
+    } else {
+        openScreen("home");
+    }
+}
+</script>
+
+</body>
+</html>
