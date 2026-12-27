@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veyronics — Dashboard Prototype</title>
+
+<style>
+:root {
+  --bg: #101925;
+  --panel: #1b2939;
+  --panel2: #223246;
+  --blue: #75a5cd;
+  --cyan: #8bc6d9;
+  --white: #e5ebf1;
+  --muted: #9baaba;
+  --border: #304255;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 22px 18px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 30px;
+}
+
+.logo {
+  width: 43px;
+  height: 43px;
+  border: 2px solid var(--blue);
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  color: var(--cyan);
+  font-size: 22px;
+}
+
+.brand {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+h1 {
+  font-size: 25px;
+  margin: 8px 0;
+}
+
+.description {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 15px;
+  min-height: 125px;
+  cursor: pointer;
+  transition: .15s;
+}
+
+.card:active {
+  background: var(--panel2);
+  transform: scale(.98);
+}
+
+.card .symbol {
+  color: var(--cyan);
+  font-size: 23px;
+  margin-bottom: 16px;
+}
+
+.card h3 {
+  font-size: 15px;
+  margin: 0 0 7px;
+}
+
+.card p {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0;
+}
+
+.section {
+  margin-top: 27px;
+}
+
+.section-title {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+
+.info {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 16px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+
+.info strong {
+  font-size: 14px;
+}
+
+.info p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+.screen { display: none; }
+.screen.active { display: block; }
+
+.back {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--white);
+  border-radius: 10px;
+  padding: 10px 15px;
+  font-size: 13px;
+  margin-bottom: 24px;
+  cursor: pointer;
+}
+
+.menu-item {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 17px;
+  border-radius: 13px;
+  margin: 10px 0;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.menu-item:active {
+  background: var(--panel2);
+}
+
+.notice {
+  border-left: 3px solid var(--blue);
+  background: var(--panel);
+  padding: 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--cyan);
+}
+
+footer {
+  color: #728398;
+  text-align: center;
+  font-size: 10px;
+  margin-top: 38px;
+  padding-bottom: 15px;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <div class="logo">⬡</div>
+  <div>
+    <div class="brand">VEYRONICS</div>
+    <div class="subtitle">DEVICE INTELLIGENCE</div>
+  </div>
+</header>
+
+<!-- DASHBOARD -->
+<main id="home" class="screen active">
+  <h1>Dashboard</h1>
+  <div class="description">Your device. One place to understand it.</div>
+
+  <div class="grid">
+    <div class="card" onclick="openScreen('status')">
+      <div class="symbol">◈</div>
+      <h3>Device Status</h3>
+      <p>Device health and system information</p>
+    </div>
+
+    <div class="card" onclick="openScreen('performance')">
+      <div class="symbol">⌁</div>
+      <h3>Performance</h3>
+      <p>System resources and activity</p>
+    </div>
+
+    <div class="card" onclick="openScreen('security')">
+      <div class="symbol">⬡</div>
+      <h3>Security</h3>
+      <p>Protection and security inspection</p>
+    </div>
+
+    <div class="card" onclick="openScreen('settings')">
+      <div class="symbol">⚙</div>
+      <h3>Settings</h3>
+      <p>Configure your Veyronics experience</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">SYSTEM OVERVIEW</div>
+    <div class="info">
+      <strong>Device monitoring</strong>
+      <p>System information will appear here when connected to the Android monitoring engine.</p>
+    </div>
+  </div>
+</main>
+
+<!-- SETTINGS -->
+<section id="settings" class="screen">
+  <button class="back" onclick="goBack()">← Back</button>
+  <h1>Settings</h1>
+  <div class="description">Manage your application preferences.</div>
+
+  <div class="menu-item" onclick="openScreen('general')">General →</div>
+  <div class="menu-item" onclick="openScreen('monitoring')">Monitoring →</div>
+  <div class="menu-item" onclick="openScreen('securitySettings')">Security →</div>
+  <div class="menu-item" onclick="openScreen('notifications')">Notifications →</div>
+  <div class="menu-item" onclick="openScreen('interfaces')">Preferable User Interfaces →</div>
+  <div class="menu-item" onclick="openScreen('about')">About Veyronics →</div>
+</section>
+
+<!-- OTHER SCREENS -->
+<section id="status" class="screen">
+  <button class="back" onclick="goBack()">← Back</button>
+  <h1>Device Status</h1>
+  <div class="description">An overview of your device.</div>
+  <div class="info"><strong>Device health</strong><p>Live Android system data will be integrated here.</p></div>
+  <div class="info"><strong>Storage</strong><p>Storage analysis will be integrated here.</p></div>
+</section>
+
+<section id="performance" class="screen">
+  <button class="back" onclick="goBack()">← Back</button>
+  <h1>Performance</h1>
+  <div class="description">Understand your device's activity.</div>
+  <div class="info"><strong>RAM</strong><p>Memory monitoring interface.</p></div>
+  <div class="info"><strong>CPU</strong><p>Processor monitoring interface.</p></div>
+  <div class="info"><strong>Network</strong><p>Network activity interface.</p></div>
+</section>
+
+<section id="security" class="screen">
+  <button class="back" onclick="goBack()">← Back</button>
+  <h1>Security</h1>
+  <div class="description">Device protection and inspection.</div>
+  <div class="info"><strong>Security overview</strong><p>Security inspection tools will be integrated here.</p></div>
+</section>
+
+<section id="general" class="screen">
+  <button class="back" onclick="goBack()">← Back</button>
+  <h1>General</h1>
+  <div class="description">Basic application preferences.</div>
+  <div class="info"><strong>General preferences</strong><p>Settings controls will be implemented here.</p></div>
+</section>
+
+<section id="monitoring" class="screen">
+  <button class="back" onclick="goBack()">← Back</button>
+  <h1>Monitoring</h1>
+  <div class="description">Monitoring-related preferences.</div>
+  <div class="info"><strong>Monitoring preferences</strong><p>Monitoring controls will be implemented here.</p></div>
+</section>
+
+<section id="securitySettings" class="screen">
+  <button class="back" onclick="goBack()">← Back</button>
+  <h1>Security Settings</h1>
+  <div class="description">Protection and inspection preferences.</div>
+  <div class="info"><strong>Security preferences</strong><p>Security controls will be implemented here.</p></div>
+</section>
+
+<section id="notifications" class="screen">
+  <button class="back" onclick="goBack()">← Back</button>
+  <h1>Notifications</h1>
+  <div class="description">Manage notification preferences.</div>
+  <div class="info"><strong>Notification preferences</strong><p>Notification controls will be implemented here.</p></div>
+</section>
+
+<section id="interfaces" class="screen">
+  <button class="back" onclick="goBack()">← Back</button>
+  <h1>Preferable User Interfaces</h1>
+  <div class="notice">FEATURE WILL BE AVAILABLE SOON. OUT FOR TESTING</div>
+</section>
+
+<section id="about" class="screen">
+  <button class="back" onclick="goBack()">← Back</button>
+  <h1>About Veyronics</h1>
+  <div class="description">A product of ANAVO GROUP OF COMPANIES.</div>
+  <div class="info"><strong>VEYRONICS</strong><p>Device intelligence and performance monitoring.</p></div>
+</section>
+
+<footer>VEYRONICS · DESIGN PROTOTYPE</footer>
+</div>
+
+<script>
+let currentScreen = "home";
+let previousScreen = "home";
+
+function openScreen(id) {
+  previousScreen = currentScreen;
+  document.getElementById(currentScreen).classList.remove("active");
+  document.getElementById(id).classList.add("active");
+  currentScreen = id;
+  window.scrollTo(0, 0);
+}
+
+function goBack() {
+  document.getElementById(currentScreen).classList.remove("active");
+  document.getElementById(previousScreen).classList.add("active");
+  currentScreen = previousScreen;
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
