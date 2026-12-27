@@ -3,12 +3,12 @@ package com.veyronics.app;
 
 import android.app.Activity;
 import android.app.ActivityManager;
+import android.app.AlertDialog;
 import android.os.Bundle;
 import android.os.StatFs;
 import android.net.TrafficStats;
 import android.graphics.Color;
 import android.graphics.Typeface;
-import android.view.Gravity;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -26,8 +26,13 @@ public class MainActivity extends Activity {
     private final int GREY = Color.LTGRAY;
 
     private LinearLayout root;
-    private long previousRx = 0;
-    private long previousTx = 0;
+
+    private enum Screen {
+        HOME, SETTINGS, GENERAL, MONITORING,
+        SECURITY_SETTINGS, NOTIFICATIONS, ABOUT
+    }
+
+    private Screen currentScreen = Screen.HOME;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -69,8 +74,12 @@ public class MainActivity extends Activity {
 
     private void space(int height) {
         View v = new View(this);
-        root.addView(v, new LinearLayout.LayoutParams(
-                1, height));
+        root.addView(v, new LinearLayout.LayoutParams(1, height));
+    }
+
+    private void spaceInside(LinearLayout box, int height) {
+        View v = new View(this);
+        box.addView(v, new LinearLayout.LayoutParams(1, height));
     }
 
     private void card(String title, String description,
@@ -101,11 +110,6 @@ public class MainActivity extends Activity {
         space(16);
     }
 
-    private void spaceInside(LinearLayout box, int height) {
-        View v = new View(this);
-        box.addView(v, new LinearLayout.LayoutParams(1, height));
-    }
-
     private void info(String title, String value) {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
@@ -128,13 +132,16 @@ public class MainActivity extends Activity {
         space(12);
     }
 
-    private void backButton() {
-        card("← BACK TO DASHBOARD",
-                "Return to the Veyronics home screen",
-                () -> showHome());
+    private void backButton(Runnable action) {
+        card("← BACK",
+                "Return to the previous menu",
+                action);
     }
 
+    // HOME DASHBOARD
+
     private void showHome() {
+        currentScreen = Screen.HOME;
         setup();
 
         heading("VEYRONICS");
@@ -153,8 +160,179 @@ public class MainActivity extends Activity {
                 "Explore device security information",
                 () -> showSecurity());
 
-        subtitle("VEYRONICS v0.02 DEVELOPMENT");
+        card("SETTINGS",
+                "Configure Veyronics preferences",
+                () -> showSettings());
+
+        space(8);
+        subtitle("VEYRONICS v0.03 DEVELOPMENT");
     }
+
+    // SETTINGS MENU - PART I
+
+    private void showSettings() {
+        currentScreen = Screen.SETTINGS;
+        setup();
+
+        heading("SETTINGS");
+        subtitle("Veyronics application preferences");
+        space(25);
+
+        card("GENERAL",
+                "Basic application preferences",
+                () -> showGeneralSettings());
+
+        card("MONITORING",
+                "Monitoring-related preferences",
+                () -> showMonitoringSettings());
+
+        card("SECURITY",
+                "Protection and inspection preferences",
+                () -> showSecuritySettings());
+
+        card("NOTIFICATIONS",
+                "Notification preferences",
+                () -> showNotificationSettings());
+
+        card("PREFERABLE USER INTERFACES",
+                "Explore available interface preferences",
+                () -> showPreferableInterfacesMessage());
+
+        card("ABOUT VEYRONICS",
+                "Application information and version details",
+                () -> showAbout());
+
+        backButton(() -> showHome());
+    }
+
+    // PREFERABLE USER INTERFACES
+    // Actual UI selection is reserved for Part II.
+
+    private void showPreferableInterfacesMessage() {
+        new AlertDialog.Builder(this)
+                .setTitle("PREFERABLE USER INTERFACES")
+                .setMessage(
+                        "FEATURE WILL BE AVAILABLE SOON.\n\n" +
+                        "OUT FOR TESTING")
+                .setPositiveButton("OK", (dialog, which) -> {
+                    dialog.dismiss();
+                })
+                .show();
+    }
+
+    // GENERAL SETTINGS
+
+    private void showGeneralSettings() {
+        currentScreen = Screen.GENERAL;
+        setup();
+
+        heading("GENERAL");
+        subtitle("Basic application preferences");
+        space(25);
+
+        info("APPLICATION", "Veyronics");
+        info("APPLICATION VERSION", "v0.03 Development");
+        info("PLATFORM", "Android");
+        info("APPLICATION ID", getPackageName());
+
+        info("PREFERENCES",
+                "General preference controls are reserved for further development.");
+
+        backButton(() -> showSettings());
+    }
+
+    // MONITORING SETTINGS
+
+    private void showMonitoringSettings() {
+        currentScreen = Screen.MONITORING;
+        setup();
+
+        heading("MONITORING");
+        subtitle("Monitoring-related preferences");
+        space(25);
+
+        info("RAM MONITORING",
+                "RAM statistics are available in Performance.");
+
+        info("CPU MONITORING",
+                "CPU information is available in Performance.");
+
+        info("NETWORK MONITORING",
+                "Network traffic statistics are available in Performance.");
+
+        info("MONITORING CONTROLS",
+                "Advanced monitoring preferences are under development.");
+
+        backButton(() -> showSettings());
+    }
+
+    // SECURITY SETTINGS
+
+    private void showSecuritySettings() {
+        currentScreen = Screen.SECURITY_SETTINGS;
+        setup();
+
+        heading("SECURITY SETTINGS");
+        subtitle("Protection and inspection preferences");
+        space(25);
+
+        info("SECURITY OVERVIEW",
+                "Basic security information is available.");
+
+        info("FILE INSPECTION",
+                "Advanced file inspection engine is not yet implemented.");
+
+        info("CLEANUP APPROVAL",
+                "Future cleanup operations will require user approval.");
+
+        info("PROTECTION CONTROLS",
+                "Advanced security preferences are under development.");
+
+        backButton(() -> showSettings());
+    }
+
+    // NOTIFICATION SETTINGS
+
+    private void showNotificationSettings() {
+        currentScreen = Screen.NOTIFICATIONS;
+        setup();
+
+        heading("NOTIFICATIONS");
+        subtitle("Notification preferences");
+        space(25);
+
+        info("NOTIFICATION SYSTEM",
+                "Notification preferences are being prepared.");
+
+        info("ALERT CONTROLS",
+                "Advanced alert configuration is not yet implemented.");
+
+        info("STATUS", "OUT FOR TESTING");
+
+        backButton(() -> showSettings());
+    }
+
+    // ABOUT VEYRONICS
+
+    private void showAbout() {
+        currentScreen = Screen.ABOUT;
+        setup();
+
+        heading("ABOUT VEYRONICS");
+        subtitle("Application information");
+        space(25);
+
+        info("PRODUCT", "Veyronics");
+        info("VERSION", "v0.03 Development");
+        info("PURPOSE", "Device Health & Security");
+        info("PLATFORM", "Android");
+        info("APPLICATION ID", getPackageName());
+        info("DEVELOPMENT STATUS", "Development build");
+
+        backButton(() -> showSettings());
+    }
+
+    // DEVICE STATUS
 
     private String memoryInfo() {
         ActivityManager am =
@@ -206,15 +384,16 @@ public class MainActivity extends Activity {
                 android.os.Build.VERSION.RELEASE);
 
         info("RAM INFORMATION", memoryInfo());
-
         info("STORAGE INFORMATION", storageInfo());
 
         card("REFRESH STATISTICS",
                 "Update device information",
                 () -> showDevice());
 
-        backButton();
+        backButton(() -> showHome());
     }
+
+    // PERFORMANCE
 
     private void showPerformance() {
         setup();
@@ -231,14 +410,13 @@ public class MainActivity extends Activity {
         info("NETWORK SENT",
                 formatBytes(TrafficStats.getTotalTxBytes()));
 
-        info("CPU INFORMATION",
-                readCpuInfo());
+        info("CPU INFORMATION", readCpuInfo());
 
         card("REFRESH STATISTICS",
                 "Update performance information",
                 () -> showPerformance());
 
-        backButton();
+        backButton(() -> showHome());
     }
 
     private String readCpuInfo() {
@@ -248,6 +426,7 @@ public class MainActivity extends Activity {
                             new FileReader("/proc/cpuinfo"));
 
             String line;
+
             while ((line = reader.readLine()) != null) {
                 if (line.toLowerCase().contains("hardware")
                         || line.toLowerCase().contains("model name")) {
@@ -271,6 +450,8 @@ public class MainActivity extends Activity {
                 bytes / (1024.0 * 1024.0));
     }
 
+    // SECURITY OVERVIEW
+
     private void showSecurity() {
         setup();
 
@@ -281,8 +462,7 @@ public class MainActivity extends Activity {
         info("SECURITY STATUS",
                 "Basic security overview available");
 
-        info("APPLICATION ID",
-                getPackageName());
+        info("APPLICATION ID", getPackageName());
 
         info("ANDROID SECURITY",
                 "Android " + android.os.Build.VERSION.RELEASE);
@@ -293,11 +473,17 @@ public class MainActivity extends Activity {
         info("AUTOMATIC CLEANUP",
                 "Not available in this development build.");
 
-        backButton();
+        backButton(() -> showHome());
     }
 
     @Override
     public void onBackPressed() {
-        showHome();
+        if (currentScreen == Screen.SETTINGS) {
+            showHome();
+        } else if (currentScreen == Screen.HOME) {
+            super.onBackPressed();
+        } else {
+            showSettings();
+        }
     }
 }
