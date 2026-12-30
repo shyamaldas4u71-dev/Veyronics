@@ -1,4 +1,4 @@
-name: Build Veyronics APK
+name: Build Veyronics apk
 
 on:
   push:
@@ -28,11 +28,14 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build APK
+      - name: Build Veyronics apk
         run: gradle assembleDebug
 
-      - name: Upload APK
+      - name: Rename APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Veyronics.apk
+
+      - name: Upload Veyronics APK
         uses: actions/upload-artifact@v4
         with:
-          name: Veyronics-v0.02-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: Veyronics-v0.02
+          path: app/build/outputs/apk/debug/Veyronics.apk
