@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veyronics</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #081321;
+    color: #eef5ff;
+}
+
+header {
+    padding: 22px 20px;
+    background: #101f33;
+    border-bottom: 1px solid #203650;
+}
+
+header h2 {
+    margin: 0;
+    color: #65baff;
+}
+
+header p {
+    margin: 6px 0 0;
+    color: #91a8c1;
+    font-size: 13px;
+}
+
+main {
+    padding: 20px;
+}
+
+h3 {
+    color: #8dcaff;
+}
+
+.card {
+    background: #12243a;
+    border: 1px solid #233e5b;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 14px 0;
+}
+
+.card h3 {
+    margin-top: 0;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin: 6px 0;
+    border: 1px solid #315779;
+    border-radius: 10px;
+    background: #193653;
+    color: white;
+    font-size: 15px;
+    text-align: left;
+}
+
+button:active {
+    background: #28547c;
+}
+
+.back {
+    width: auto;
+    padding: 10px 16px;
+    margin-bottom: 15px;
+}
+
+.notice {
+    color: #a9bfd5;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #728ba5;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>VEYRONICS</h2>
+    <p>Device Security & Performance</p>
+</header>
+
+<main id="app">
+
+    <h3>Dashboard</h3>
+
+    <div class="card">
+        <h3>DEVICE STATUS</h3>
+        <p class="notice">Monitor your device condition.</p>
+    </div>
+
+    <div class="card">
+        <h3>PERFORMANCE</h3>
+        <p class="notice">View device performance information.</p>
+    </div>
+
+    <div class="card">
+        <h3>SECURITY</h3>
+        <p class="notice">Explore your device security.</p>
+    </div>
+
+    <button onclick="showPage('settings')">
+        Settings →
+    </button>
+
+</main>
+
+<footer>
+    AVREN Development Studios
+</footer>
+
+<script>
+const app = document.getElementById("app");
+
+function showPage(page) {
+
+    if (page === "settings") {
+        app.innerHTML = `
+            <button class="back" onclick="showPage('home')">
+                ← Back
+            </button>
+
+            <h3>Settings</h3>
+
+            <div class="card">
+                <button onclick="showInfo('General')">General</button>
+                <button onclick="showInfo('Monitoring')">Monitoring</button>
+                <button onclick="showInfo('Security')">Security</button>
+                <button onclick="showInfo('Notifications')">Notifications</button>
+                <button onclick="showInfo('Preferable User Interfaces')">
+                    Preferable User Interfaces
+                </button>
+                <button onclick="showInfo('About Veyronics')">
+                    About Veyronics
+                </button>
+            </div>
+        `;
+    } else {
+        location.reload();
+    }
+}
+
+function showInfo(section) {
+
+    let message = "This section is currently under development.";
+
+    if (section === "Preferable User Interfaces") {
+        message = "FEATURE WILL BE AVAILABLE SOON. OUT FOR TESTING";
+    }
+
+    app.innerHTML = `
+        <button class="back" onclick="showPage('settings')">
+            ← Back
+        </button>
+
+        <h3>${section}</h3>
+
+        <div class="card">
+            <p class="notice">${message}</p>
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>
