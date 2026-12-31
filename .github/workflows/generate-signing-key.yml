@@ -1,0 +1,32 @@
+
+name: Generate AVREN Signing Key
+
+on:
+  workflow_dispatch:
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Generate permanent keystore
+        env:
+          STORE_PASSWORD: ${{ secrets.VEYRONICS_KEYSTORE_PASSWORD }}
+        run: |
+          keytool -genkeypair \
+            -v \
+            -keystore avren-veyronics.jks \
+            -alias avren-veyronics \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -storepass "$STORE_PASSWORD" \
+            -keypass "$STORE_PASSWORD" \
+            -dname "CN=AVREN Development Studios, OU=Veyronics, O=AVREN, C=IN"
+
+      - name: Save keystore artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AVREN-Veyronics-Signing-Key
+          path: avren-veyronics.jks
+          retention-days: 90
